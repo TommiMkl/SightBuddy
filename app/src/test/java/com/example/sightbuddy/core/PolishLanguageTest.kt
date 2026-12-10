@@ -19,7 +19,7 @@ class PolishLanguageTest {
         // What the app does with it: the English-only speech model is never
         // used, or offered for download, in another language, even when it is
         // on the phone.
-        for (tag in listOf("fi", "pl")) {
+        for (tag in listOf("fi", "pl", "zh-CN")) {
             val speech = SpeechAvailability(
                 modelServesLanguage = Languages.forTag(tag).localModels,
                 modelDownloaded = true,
@@ -41,7 +41,7 @@ class PolishLanguageTest {
      */
     @Test
     fun everyLanguageIsOfferedInOnePicker() {
-        assertEquals(listOf("en", "fi", "pl"), LanguageStore.SUPPORTED)
+        assertEquals(listOf("en", "fi", "pl", "zh-CN"), LanguageStore.SUPPORTED)
         assertEquals(R.string.language_english, LanguageStore.ownNameRes("en"))
         assertEquals(R.string.language_finnish, LanguageStore.ownNameRes("fi"))
         assertEquals(R.string.language_polish, LanguageStore.ownNameRes("pl"))

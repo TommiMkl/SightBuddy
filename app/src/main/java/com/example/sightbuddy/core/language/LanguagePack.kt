@@ -16,6 +16,9 @@ import java.util.Locale
  * `EveryLanguageIsCompleteTest` checks each pack and its strings.
  */
 interface LanguagePack {
+    /** The bundled ML Kit recognizer used for Capture and Live text. */
+    val ocrScript: OcrScript get() = OcrScript.LATIN
+
     /** The language code, as Android and the speech services know it: "pl". */
     val tag: String
 
@@ -63,13 +66,17 @@ interface LanguagePack {
     val termsOfUseUrl: String get() = TermsStore.TERMS_OF_USE_URL
 }
 
+enum class OcrScript { LATIN, CHINESE }
+
 /** The app's languages: the one list (onboarding and Settings show it). */
 object Languages {
-    val ALL: List<LanguagePack> = listOf(EnglishLanguage, FinnishLanguage, PolishLanguage)
+    val ALL: List<LanguagePack> = listOf(EnglishLanguage, FinnishLanguage, PolishLanguage, ChineseLanguage)
 
     /** The pack for [tag]; English for a language the app does not have. */
-    fun forTag(tag: String): LanguagePack = ALL.firstOrNull { it.tag == tag } ?: EnglishLanguage
+    fun forTag(tag: String): LanguagePack = ALL.firstOrNull { it.tag.equals(tag, ignoreCase = true) }
+        ?: ALL.firstOrNull { it.tag == Locale.forLanguageTag(tag).language }
+        ?: EnglishLanguage
 
     /** The app's language, as set in `attachBaseContext` (`LanguageStore.wrap`). */
-    fun current(): LanguagePack = forTag(Locale.getDefault().language)
+    fun current(): LanguagePack = forTag(Locale.getDefault().toLanguageTag())
 }

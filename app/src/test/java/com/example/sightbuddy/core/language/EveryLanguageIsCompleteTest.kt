@@ -30,7 +30,9 @@ class EveryLanguageIsCompleteTest {
     /** `app/src/main/res`: Gradle runs unit tests in the module's folder. */
     private val res: File = listOf(File("src/main/res"), File("app/src/main/res")).first { it.isDirectory }
 
-    private fun valuesDir(tag: String) = if (tag == "en") "values" else "values-$tag"
+    private fun resourceTag(tag: String) = tag.replace("-", "-r")
+
+    private fun valuesDir(tag: String) = if (tag == "en") "values" else "values-${resourceTag(tag)}"
 
     /** The language's text resources, every values file in its folder. */
     private class Texts(
@@ -131,7 +133,7 @@ class EveryLanguageIsCompleteTest {
         val gradle = File(res, "../../../build.gradle.kts").readText()
         val filters = Regex("localeFilters \\+= listOf\\(([^)]*)\\)").find(gradle)
             ?.groupValues?.get(1)?.split(',')?.map { it.trim().trim('"') }?.toSet()
-        assertEquals(Languages.ALL.map { it.tag }.toSet(), filters)
+        assertEquals(Languages.ALL.map { resourceTag(it.tag) }.toSet(), filters)
     }
 
     @Test
@@ -169,6 +171,7 @@ class EveryLanguageIsCompleteTest {
         val PLURAL_FORMS = mapOf(
             "en" to setOf("one", "other"),
             "fi" to setOf("one", "other"),
+            "zh-CN" to setOf("other"),
             "pl" to setOf("one", "few", "many", "other"),
         )
     }
