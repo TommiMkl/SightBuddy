@@ -2133,7 +2133,7 @@ class AppController(
                         // "Read original" before any scan: this picture's text, as captured, no AI.
                         documentChatViewModel.resetSession()
                         clearTextPlayback()
-                        val page = withContext(Dispatchers.Default) { localTextExtractor.extractText(bmp) }
+                        val page = withContext(Dispatchers.Default) { documentChatViewModel.readCapturedText(bmp) }
                         documentChatViewModel.setExtractedText(page)
                         textScanned = documentChatViewModel.hasCachedDocument()
                         touchSessionActivity()
@@ -3399,7 +3399,7 @@ class AppController(
                                     val bitmap = textPicture(proxy, guided)
                                     try {
                                         readCaptured(bitmap, crop = guided) { image, _ ->
-                                            localTextExtractor.extractText(image)
+                                            documentChatViewModel.readCapturedText(image)
                                         }
                                     } finally {
                                         bitmap.recycle()

@@ -94,6 +94,9 @@ class OpenAiTransport(
      * Whether recordings can go to the key's service for speech recognition:
      * OpenAI only. An OpenRouter key must never be sent to OpenAI.
      */
+    fun usesChineseVision() = isConfigured() && online() &&
+        service() == ApiService.OPENROUTER && Languages.current().tag == "zh-CN"
+
     fun canTranscribe(): Boolean = isConfigured() && service().transcriptionUrl != null
 
     fun buildChatCompletionsRequest(openAiRequestBody: JSONObject): Request {
@@ -102,7 +105,7 @@ class OpenAiTransport(
         val service = service()
         // A copy: the caller's body keeps OpenAI's model name.
         val body = JSONObject(openAiRequestBody.toString())
-        body.optString("model").takeIf { it.isNotEmpty() }?.let { body.put("model", service.model(it)) }
+        body.optString("model").takeIf { it.isNotEmpty() }?.let { body.put("model", if (usesChineseVision()) "deepseek/deepseek-v4.1-flash" else service.model(it)) }
         return Request.Builder()
             .url(service.chatUrl)
             .addHeader("Authorization", "Bearer ${apiKeyProvider().trim()}")
@@ -202,6 +205,7 @@ class OpenAiTransport(
             @Suppress("UNUSED_PARAMETER") onInstallRestricted: () -> Unit = {},
             registerCall: (Call?) -> Unit,
             onDelta: ((String) -> Unit)? = null,
+            onCloudContent: ((String) -> Unit)? = null,
         ): String {
             val local = transport.usableLocal()
             if (local != null && transport.answersOnDevice()) {
@@ -277,7 +281,7 @@ class OpenAiTransport(
                     .getJSONObject(0)
                     .getJSONObject("message")
                     .getString("content")
-                    .trim()
+                    .trim().also { onCloudContent?.invoke(it) }
             } catch (e: Exception) {
                 Log.e(logTag, "Failed to parse chat response", e)
                 transport.errors.unreadable
