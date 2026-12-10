@@ -1,6 +1,6 @@
 # Adding a language to Sight Buddy
 
-Sight Buddy is in English, Finnish and Polish. Every language after these
+Sight Buddy is in English, Finnish, Polish and Simplified Chinese. Every language after these
 comes from someone who speaks it. This guide is the whole job: what to write,
 where it goes, and how the tests tell you what is still missing.
 
@@ -17,8 +17,9 @@ shape as the languages already there, so you can copy one and change it.
      speech services have most languages). Without one, the app tells the
      user how to add it.
    - **Text in pictures.** Text recognition (ML Kit, on the phone) reads Latin
-     script today. Chinese, Devanagari (Hindi), Japanese and Korean have their
-     own recognisers, which the app would have to add; Arabic script has none
+     script by default. The Simplified Chinese pack selects the bundled Chinese
+     recogniser with its `ocrScript` field. Devanagari (Hindi), Japanese and
+     Korean have their own recognisers, which the app would have to add; Arabic script has none
      yet. Say in the issue if your language needs one.
    - **Right to left** (Arabic, Hebrew, Persian): the app mirrors its layout,
      but every screen needs checking with TalkBack.

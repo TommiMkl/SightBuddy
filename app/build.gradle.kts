@@ -221,7 +221,7 @@ android {
     // more, which every install would now carry. Keep in step with
     // Languages.ALL (EveryLanguageIsCompleteTest checks).
     androidResources {
-        localeFilters += listOf("en", "fi", "pl")
+        localeFilters += listOf("en", "fi", "pl", "zh-rCN")
     }
 
     // sherpa-onnx and ONNX Runtime's Java API (the page-corner model) both carry
@@ -316,6 +316,7 @@ dependencies {
 
     // Google ML Kit Text Recognition
     implementation(libs.google.mlkit.text.recognition)
+    implementation(libs.google.mlkit.chinese.ocr)
 
     // Google ML Kit Language Identification, bundled (on the phone, offline):
     // the language of text read out, so it is spoken with its own voice (#26).

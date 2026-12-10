@@ -45,7 +45,7 @@ Each carousel feature can be hidden in Settings, with a guard that keeps at leas
 
 ### Languages
 
-English, Finnish and Polish. Each is one pack in `core/language/` (`Languages.ALL`): its name, Find objects' names and the forms people say (`features/vision/CocoXxx.kt`), the "read original" keyword, Whisper's known made-up lines and its legal page links; screen text is in `res/values-xx/strings.xml`. The app asks the current pack instead of comparing language codes, and `EveryLanguageIsCompleteTest` checks every pack: all strings with the same placeholders, every object named and found by its name, the language in the build's `localeFilters`. The AI is told in English to reply in the app's language by default, and to leave text it reads out in its own language. Play installs every app language (no language splits), so the in-app picker works whatever the phone's languages.
+English, Finnish, Polish and Simplified Chinese. Each is one pack in `core/language/` (`Languages.ALL`): its name, OCR script, Find objects' names and the forms people say (`features/vision/CocoXxx.kt`), the "read original" keyword, Whisper's known made-up lines and its legal page links; screen text is in `res/values-xx/strings.xml`. The app asks the current pack instead of comparing language codes, and `EveryLanguageIsCompleteTest` checks every pack: all strings with the same placeholders, every object named and found by its name, the language in the build's `localeFilters`. The AI is told in English to reply in the app's language by default, and to leave text it reads out in its own language. Play installs every app language (no language splits), so the in-app picker works whatever the phone's languages.
 
 ### On-device AI
 

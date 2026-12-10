@@ -19,6 +19,18 @@ class LanguagePackTest {
     @After
     fun restoreLocale() = Locale.setDefault(savedLocale)
 
+    @Test
+    fun `the selected app locale chooses its bundled recognizer`() {
+        Locale.setDefault(Locale.SIMPLIFIED_CHINESE)
+        assertEquals(ChineseLanguage, Languages.current())
+        assertEquals(OcrScript.CHINESE, Languages.current().ocrScript)
+        for (tag in listOf("en-US", "fi-FI", "pl-PL")) {
+            Locale.setDefault(Locale.forLanguageTag(tag))
+            assertEquals(Locale.getDefault().language, Languages.current().tag)
+            assertEquals(OcrScript.LATIN, Languages.current().ocrScript)
+        }
+    }
+
     // --- Whisper's made-up lines ---
 
     @Test
